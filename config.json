@@ -1,0 +1,60 @@
+{
+  "log": {
+    "loglevel": "debug",
+    "access": "/dev/stdout",
+    "error": "/dev/stdout"
+  },
+  "inbounds": [
+    {
+      "tag": "REALITY",
+      "port": 443,
+      "protocol": "vless",
+      "settings": {
+        "clients": [
+          {
+            "id": "64d3c294-a757-4cad-8cba-8dba927a8cb7",
+            "flow": "xtls-rprx-vision",
+            "level": 0
+          }
+        ],
+        "decryption": "none"
+      },
+      "streamSettings": {
+        "network": "tcp",
+        "security": "reality",
+        "realitySettings": {
+          "show": false,
+          "dest": "www.microsoft.com:443",
+          "serverNames": ["www.microsoft.com"],
+          "privateKey": "8CMuV3X5uhYRrrtpRDx60YMOMiAw414oX1nWqpcu810",
+          "shortIds": ["117c2044e88035ab"]
+        }
+      }
+    },
+    {
+      "tag": "TCP_PLAIN",
+      "port": 18443,
+      "protocol": "vless",
+      "settings": {
+        "clients": [
+          {
+            "id": "64d3c294-a757-4cad-8cba-8dba927a8cb7",
+            "flow": "",
+            "level": 0
+          }
+        ],
+        "decryption": "none"
+      },
+      "streamSettings": {
+        "network": "tcp",
+        "security": "none"
+      }
+    }
+  ],
+  "outbounds": [
+    {
+      "protocol": "freedom",
+      "settings": {}
+    }
+  ]
+}
